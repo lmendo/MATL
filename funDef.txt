@@ -905,7 +905,7 @@ YI	3	4	3	4	1	1	1		true	true	true	true	str = {'distinct' 'sliding'};	rearrange ma
 													if isscalar(in{3}), in{3}(2) = numel(in{1})/in{3}; end
 													if prod(in{3})~=numel(in{1}), in{3} = round(in{3}*sqrt(numel(in{1})/prod(in{3}))); end
 													out{1} = col2im(in{:});
-ZI	1	inf	2	3	1	inf	1		true	true	true	true	switch in{end}	image processing functions	Depending on numeric last input, calls an image processing function with the remaining inputs.  $0$: \matlab+imfill+. If first input is logical or numerical it is converted to char.  $1$: \matlab+bwlabeln+.  $2$: \matlab+imdilate+. This function allows second input to be number $4$, $5$, $8$ or $9$, which is interpreted as the corresponding neighbourhood mask.  $3$: \matlab+imerode+. This function allows second input to be number $4$, $5$, $8$ or $9$, which is interpreted as the corresponding neighbourhood mask.  $4$: \matlab+bweuler+.  $5$: \matlab+bwselect+ with $4$ inputs and $1$ output.
+ZI	1	inf	2	3	1	inf	1		true	true	true	true	switch in{end}	image processing functions	Depending on numeric last input, calls an image processing function with the remaining inputs.  $0$: \matlab+imfill+. If first input is logical or numeric it is converted to char.  $1$: \matlab+bwlabeln+.  $2$: \matlab+imdilate+. This function allows second input to be number $4$, $5$, $8$ or $9$, which is interpreted as the corresponding neighbourhood mask.  $3$: \matlab+imerode+. This function allows second input to be number $4$, $5$, $8$ or $9$, which is interpreted as the corresponding neighbourhood mask.  $4$: \matlab+bweuler+.  $5$: \matlab+bwselect+ with $4$ inputs and $1$ output.
 													case 0
 													if islogical(in{1}) || ischar(in{1}), in{1} = double(in{1}); end
 													[out{:}] = imfill(in{1:end-1});
@@ -1353,7 +1353,7 @@ Xc	3	inf	3	numel(STACK)	1	1	1		true	true	true	true	if any(cellfun(@ischar, in))	
 													end
 													end
 													out{1} = cat(in{end}, in{1:end-1}); clear k
-Yc	1	inf	2	numel(STACK)	1	1	1		true	true	true	true	if all(cellfun(@isnumeric, in) | cellfun(@islogical, in))	concatenate strings	\matlab+strcat+. If not all inputs are numerical or logical, numerical or logical inputs are converted to char. If all inputs are numerical or logical the result is numerical or logical (with singleton expansion along the first dimension), and no trailing values are removed 
+Yc	1	inf	2	numel(STACK)	1	1	1		true	true	true	true	if all(cellfun(@isnumeric, in) | cellfun(@islogical, in))	concatenate strings	\matlab+strcat+. If not all inputs are numeric or logical, numeric or logical inputs are converted to char. If all inputs are numeric or logical the result is numeric or logical (with singleton expansion along the first dimension), and no trailing values are removed 
 													m = max(cellfun(@(x) size(x,1), in));
 													for k = 1:numel(in), if size(in{k},1)==1, in{k} = repmat(in{k},m,1); end; end
 													out{1} = horzcat(in{:}); clear m k
@@ -1468,7 +1468,7 @@ e	1	inf	2	1	1	1	1		true	true	true	true	if numel(in)>1	reshape array / remove sin
 													out{1} = squeeze(in{:});
 													end
 Xe
-Ye	1	2	1	2	1	1	1		true	true	true	true	if numel(in)==1 && (isnumeric(in{1}) || isa(in{1},'sym'))	matrix exponential / logical "infinite" graph power	(i) With one numerical or symbolic input: \matlab+expm+. (ii) With one logical input \matlab+M+: the input is interpreted as the adjacency matrix of a graph, which is made square if needed. The \matlab+logical+ version of the adjacency matrix of the power of the graph is computed with increasing exponent until the result no longer changes. This is the same as \matlab+logical(M*expm(M))+ except that numerical precision issues are avoided. (iii) With a logical input \matlab+M+ and a non-negative integer input \matlab+n+: \matlab+M+ interpreted as the adjacency matrix of a graph, which is made square if needed. The \matlab+logical+ version of the adjacency matrix of the power of the graph is computed with exponent \matlab+n+. \sa \matl+Y^+
+Ye	1	2	1	2	1	1	1		true	true	true	true	if numel(in)==1 && (isnumeric(in{1}) || isa(in{1},'sym'))	matrix exponential / logical "infinite" graph power	(i) With one numeric or symbolic input: \matlab+expm+. (ii) With one logical input \matlab+M+: the input is interpreted as the adjacency matrix of a graph, which is made square if needed. The \matlab+logical+ version of the adjacency matrix of the power of the graph is computed with increasing exponent until the result no longer changes. This is the same as \matlab+logical(M*expm(M))+ except that numerical precision issues are avoided. (iii) With a logical input \matlab+M+ and a non-negative integer input \matlab+n+: \matlab+M+ interpreted as the adjacency matrix of a graph, which is made square if needed. The \matlab+logical+ version of the adjacency matrix of the power of the graph is computed with exponent \matlab+n+. \sa \matl+Y^+
 													out{1} = expm(in{1});
 													elseif numel(in)==1 && islogical(in{1})
 													if isempty(in{1}), in{1} = []; end
@@ -1618,8 +1618,8 @@ j	0	1	0		1	1	1		true	true	true	true	if isempty(in), in{1} = defaultInputPrompt; 
 Xj	1	1	1		1	1	1		true	true	true	true	out{1} = real(in{:});	real part	\matlab+real+
 Yj	1	1	1		1	1	1		true	true	true	true	out{1} = imag(in{:});	imaginary part	\matlab+imag+
 Zj	1	1	1		1	2	1	2	true	true	true	true	if nout==1, out{1} = conj(in{1}); elseif nout==2, out = {real(in{1}), imag(in{1})}; end	complex conjugate / real and imaginary parts	(i) With one output: complex conjugate (\matlab+conj+). (ii) With two outputs: real and imaginary parts (\matlab+real+, \matlab+imag+)
-k	1	1	1		1	1	1		true	true	true	true	if isnumeric(in{1}) || isa(in{1},'sym'), out{1} = floor(in{1}); else, out{1} = lower(in{1}); end	convert string to lowercase / round towards minus infinity	\matlab+lower+ for strings or cell arrays; \matlab+floor+ for numerical or symbolic arrays. \sa \matl+Xk+
-Xk	1	1	1		1	1	1		true	true	true	true	if isnumeric(in{1}) || isa(in{1},'sym'), out{1} = ceil(in{1}); else, out{1} = upper(in{1}); end	convert string to uppercase / round towards infinity	\matlab+upper+ for strings or cell arrays of strings; \matlab+ceil+ for numerical or symbolic arrays. \sa \matl+k+
+k	1	1	1		1	1	1		true	true	true	true	if isnumeric(in{1}) || isa(in{1},'sym'), out{1} = floor(in{1}); else, out{1} = lower(in{1}); end	convert string to lowercase / round towards minus infinity	\matlab+lower+ for strings or cell arrays; \matlab+floor+ for numeric or symbolic arrays. \sa \matl+Xk+
+Xk	1	1	1		1	1	1		true	true	true	true	if isnumeric(in{1}) || isa(in{1},'sym'), out{1} = ceil(in{1}); else, out{1} = upper(in{1}); end	convert string to uppercase / round towards infinity	\matlab+upper+ for strings or cell arrays of strings; \matlab+ceil+ for numeric or symbolic arrays. \sa \matl+k+
 Yk	2	2	2		1	3	1	[false false true]	true	true	true	true	x = in{1}(:).'; y = in{2}(:); if ~isa(x,'sym')&&~isa(y,'sym') [dmin, ind] = min(abs(bsxfun(@minus, x, y)),[],1); else [dmin, ind] = min(abs(x-y),[],1); end	closest value	closest value in second input to each value in first input, in terms of absolute difference. For equidistant values it picks the one that appears first (in linear order) in the second input. Second output gives resulting absolute differences. Third output gives linear indices of selected elements
 													out{1} = reshape(y(ind), size(in{1}));
 													if nout>=2, out{2} = reshape(dmin, size(in{1})); end;
@@ -1791,7 +1791,7 @@ s	1	4	1	2	1	1	1		true	true	true	true	str = {'omitnan' 'includenan' 'double' 'nat
 Xs	1	3	1		1	1	1		true	true	true	true	str = {'omitnan' 'includenan' 'double' 'native' 'default'};	sum along first dimension.	\matlab+sum(..., 1, ...)+. This function allows flag strings in third and subsequent inputs to be replaced by numbers, as follows: 1: \matlab+'omitnan'+, 2: \matlab+'includenan'+, 3: \matlab+'double'+, 4: \matlab+'native'+, 5: \matlab+'default'+. \sa \matl+s+
 													for k = 2:numel(in), if isnumeric(in{k}), in(k) = str(in{k}); end; end; clear str
 													out{1} = sum(in{1},1,in{2:end});
-Ys	1	4	1	2	1	1	1		true	true	true	true	if ischar(in{1}), in{1} = double(in{1}); end;	cumulative sum	\matlab+cumsum+. Allows first input to be char. Optional third and fourth numerical scalar inputs are interpreted as minimum and maximum values, which are applied after the sum at each position. These can be substituted by a 2-element numerical array as second or third input
+Ys	1	4	1	2	1	1	1		true	true	true	true	if ischar(in{1}), in{1} = double(in{1}); end;	cumulative sum	\matlab+cumsum+. Allows first input to be char. Optional third and fourth numeric scalar inputs are interpreted as minimum and maximum values, which are applied after the sum at each position. These can be substituted by a 2-element numeric array as second or third input
 													if (numel(in)==1) || (numel(in)==2 && numel(in{2})==1) || (numel(in)==3 && ischar(in{3}))
 													out{1} = cumsum(in{:});
 													else
@@ -1832,7 +1832,7 @@ Zs	1	4	1	2	1	1	1		true	true	true	true	if ischar(in{1}), in{1} = double(in{1}); e
 t	0	inf	1		0	0	0		false	true	false	true	out = in;	duplicate elements	duplicate elements in stack. The duplicated elements are those specified as inputs. \sa \matl+y+
 Xt
 Yt
-Zt	3	3	3		1	1	1		true	true	true	true	if ischar(in{1}) || iscell(in{1})	replace substring with another	(i) If first input is char or a cell array: \matlab+strrep+. Numerical second and third inputs are converted to char. If the first input is char it is linearized into a row vector. (ii) The first input can be a numerical or logical array (not a cell array of numeric or logical arrays). In this case the other inputs can be char, numeric or logical (not cell); each input array is linearized; result is a row vector; and result has the type of the third input, even if no substitutions have been actually done
+Zt	3	3	3		1	1	1		true	true	true	true	if ischar(in{1}) || iscell(in{1})	replace substring with another	(i) If first input is char or a cell array: \matlab+strrep+. Numeric second and third inputs are converted to char. If the first input is char it is linearized into a row vector. (ii) The first input can be a numeric or logical array (not a cell array of numeric or logical arrays). In this case the other inputs can be char, numeric or logical (not cell); each input array is linearized; result is a row vector; and result has the type of the third input, even if no substitutions have been actually done
 													if isnumeric(in{2}), in{2} = char(in{2}); end
 													if isnumeric(in{3}), in{3} = char(in{3}); end
 % The above two lines are needed {in Matlab and in Octave} if in{1} is cell, and are needed {only in Octave} if in{1} is char

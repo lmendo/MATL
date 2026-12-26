@@ -214,7 +214,7 @@ The stack can be thought of as a vertical arrangement of elements. Those element
 Any element contained in the stack will be an \emph{array} of one of the following types:
 \begin{itemize}
 \item
-Numerical arrays;
+Numeric arrays;
 \item
 Logical arrays;
 \item
@@ -224,11 +224,11 @@ Cell arrays;
 \item
 Symbolic arrays.
 \end{itemize}
-Either of these arrays can be 2D or multidimensional. As in MATLAB, there aren't arrays of one dimension. All arrays are at least 2D, possibly with size $1$ in some of their dimensions. Dimensions with size $1$ are called singleton dimensions. Arrays with only one non-singleton dimension are referred to as \emph{vectors}. For example, a row vector has size $1 \times n$. Numbers are considered 2D numerical arrays of size $1\times 1$.
+Either of these arrays can be 2D or multidimensional. As in MATLAB, there aren't arrays of one dimension. All arrays are at least 2D, possibly with size $1$ in some of their dimensions. Dimensions with size $1$ are called singleton dimensions. Arrays with only one non-singleton dimension are referred to as \emph{vectors}. For example, a row vector has size $1 \times n$. Numbers are considered 2D numeric arrays of size $1\times 1$.
 
 MATL does not have the \matlab+string+ data type introduced by MATLAB's release 2016b. In this document, a \emph{string} should be understood as a row vector of chars.
 
-2D numerical arrays are full or sparse. Their default class is \matlab+double+. MATL can work with all the other numerical classes. Conversion is done with a function corresponding to MATLAB's \matlab+cast+, or with functions corresponding to \matlab+double+ and \matlab+int64+. Symbolic arrays can be obtained converting from numerical arrays or strings, using a function corresponding to MATLAB's \matlab+sym+ or \matlab+str2sym+.
+2D numeric arrays are full or sparse. Their default class is \matlab+double+. MATL can work with all the other numerical classes. Conversion is done with a function corresponding to MATLAB's \matlab+cast+, or with functions corresponding to \matlab+double+ and \matlab+int64+. Symbolic arrays can be obtained converting from numeric arrays or strings, using a function corresponding to MATLAB's \matlab+sym+ or \matlab+str2sym+.
 
 \begin{pending}
 The symbolic data type was not originally in the language; it was a later addition, suggested by \user{@Sanchises}.
@@ -259,7 +259,7 @@ two characters, the first of which is \matl{X}, \matl{Y} or \matl{Z}.
 
 \parte{Separators} are sometimes needed to separate literals of the same type. For example, \matl{12} means the number $12$, whereas \matl{1 2} means number $1$ followed by number $2$. Similarly, \matl{'Padm{\'e}' 'Anakin'} means string \matl{'Padm{\'e}'} followed by string \matl{'Anakin'}, whereas \matl{'Padm{\'e}''Anakin'} would be interpreted as a single string containing an apostrophe between the two names (quotation marks within strings are duplicated, as in MATLAB).
 
-Separators are not needed if the literals are of different type, such as numerical and logical: for example: \matl{T2} represents a MATLAB literal \matl{T} (corresponding to \matlab+true+ in MATLAB) followed by literal \matl{2}.
+Separators are not needed if the literals are of different type, such as numeric and logical: for example: \matl{T2} represents a MATLAB literal \matl{T} (corresponding to \matlab+true+ in MATLAB) followed by literal \matl{2}.
 
 Blank space and newline are the separator characters. For clarity (but not for code-golf purposes!), it may be convenient to display the program with spaces or linebreaks inserted between statements.
 
@@ -272,9 +272,9 @@ Using several lines also allows inserting \parte{comments} in MATL code. The con
 Literals can be
 \begin{itemize}
 \item
-Numbers (equivalent to $1\times 1$ numerical arrays)
+Numbers (equivalent to $1\times 1$ numeric arrays)
 \item
-Numerical arrays, 2D (numerical vectors and matrices)
+Numeric arrays, 2D (numeric vectors and matrices)
 \item
 Logical arrays, 2D (logical vectors and logical matrices)
 \item
@@ -284,7 +284,7 @@ Cell arrays, 2D
 \end{itemize}
 The effect of a literal statement is to push the element represented by that literal onto the top of the stack.
 
-Literals correspond to one of the data types referred to in \S\ref{parte: stack. Data types} except symbolic, and are limited to 2D. It's not possible to define a multidimensional array directly as a literal (this limitation exists in MATLAB too). But it is possible, for example, to produce a 3D numerical array by concatenating several 2D arrays along the third dimension.
+Literals correspond to one of the data types referred to in \S\ref{parte: stack. Data types} except symbolic, and are limited to 2D. It's not possible to define a multidimensional array directly as a literal (this limitation exists in MATLAB too). But it is possible, for example, to produce a 3D numeric array by concatenating several 2D arrays along the third dimension.
 
 At any given time, the stack contents will consist of either literals or outputs produced by functions.
 
@@ -300,26 +300,26 @@ The character \matl{-} sticks to subsequent numbers. Thus \matl{1-2} represents 
 
 The character \matl{+}, unlike \matl{-}, does not stick to numbers. Thus \matl{1+2} represents number $1$, function \matl{+} and then number $2$.
 
-\matl{j} is interpreted as imaginary unit when used as part of literals, and as a function elsewhere. Again, a separator may be needed to avoid function \matl{j} being interpreted as part of a literal. For example, \matl{4j} is a literal representing number $4j$, whereas \matl{4 j} is a literal representing number $4$ followed by function \matl{j}. To get number $j=\sqrt{-1}$ use the number literal \matl{1j} (or the array \matl{[j]}; see \S\ref{parte: numerical arrays}).
+\matl{j} is interpreted as imaginary unit when used as part of literals, and as a function elsewhere. Again, a separator may be needed to avoid function \matl{j} being interpreted as part of a literal. For example, \matl{4j} is a literal representing number $4j$, whereas \matl{4 j} is a literal representing number $4$ followed by function \matl{j}. To get number $j=\sqrt{-1}$ use the number literal \matl{1j} (or the array \matl{[j]}; see \S\ref{parte: numeric arrays}).
 
 Similarly, \matl{e} and \matl{.} denote exponent or decimal point when used as part of literals, and are interpreted as functions elsewhere. For example, \matl{4e3} is a literal representing number $4000$, whereas \matl{4e+} is a literal representing number $4$, followed by function \matl{e}, followed by function \matl{+}.
 
-Complex numbers in general can't be introduced directly as literals; only real or imaginary numbers can. For example, \matl{1-2j} would be interpreted as literal \matl{1} followed by literal \matl{-2j}. (However, array literals allow infix operators, as discussed in \S\ref{parte: numerical arrays}; so \matl{[1+2j]} would be interpreted as the complex number $1+2j$.)
+Complex numbers in general can't be introduced directly as literals; only real or imaginary numbers can. For example, \matl{1-2j} would be interpreted as literal \matl{1} followed by literal \matl{-2j}. (However, array literals allow infix operators, as discussed in \S\ref{parte: numeric arrays}; so \matl{[1+2j]} would be interpreted as the complex number $1+2j$.)
 
-\subsection{Numerical arrays}
-\label{parte: numerical arrays}
+\subsection{Numeric arrays}
+\label{parte: numeric arrays}
 
 Notation is the same as in MATLAB: \matl{[1 2 3]}, \matl{[1,2,3]}, \matl{[1,2j;3e4,-.2e-5]}, \matl{[]}. Within array literals commas can be used as column separators, in addition to spaces.
 
 Colon notation can also be used: \matl{[1:4;3 7 5 8]}, \matl{[1:2:5;0 0 -1]}. For row vectors in colon notation the square brackets symbols may be omitted: \matl{.5:.5:10}. In that case, a separator may be needed depending on what comes next.
 
-The described infix colon notation can only be used in array literals. The colon symbol can also denote a function with similar meaning; but as happens for all MATL functions, it takes its inputs from the stack, and thus uses postfix notation. A separator (space or newline) is sometimes needed to distinguish which use of the symbol \matl{:} is meant. For example, \matl{5:8} is a numerical array literal as described above, whereas \matl{5: 8} (or \matl{5 :8} ) is the \matl{:} function applied to number literal \matl{5}, followed by number literal \matl{8}.
+The described infix colon notation can only be used in array literals. The colon symbol can also denote a function with similar meaning; but as happens for all MATL functions, it takes its inputs from the stack, and thus uses postfix notation. A separator (space or newline) is sometimes needed to distinguish which use of the symbol \matl{:} is meant. For example, \matl{5:8} is a numeric array literal as described above, whereas \matl{5: 8} (or \matl{5 :8} ) is the \matl{:} function applied to number literal \matl{5}, followed by number literal \matl{8}.
 
 \matl{j} or \matl{i} can be used to represent the imaginary unit within array literals (recall that only \matl{j} can be used in number literals; \S\ref{parte: numbers}). Thus \matl{[0 j]}, \matl{[0 1j]}, \matl{[0 i]} and \matl{[0 1i]} are equivalent.
 
 Operators can be used within MATL literals as in MATLAB, and they are interpreted as infix. For example, the literal \matl{[1/2 1+1/4]} would define an array with the two numbers $0.5$ and $1.25$.
 
-Numerical arrays can also contain the following letters, which are interpreted as numbers:
+Numeric arrays can also contain the following letters, which are interpreted as numbers:
 \begin{itemize}
 %\item
 %\matl{T}, \matl{F}, which represent the logical values \matlab+true+ and \matlab+false+.
@@ -330,7 +330,7 @@ Numerical arrays can also contain the following letters, which are interpreted a
 \end{itemize}
 Table \ref{tab: meaning of letters in arrays} summarizes the correspondence between letters and numbers within literal arrays.
 
-These letters need not have separators between them. Specifically, each letter is interpreted within a numerical array as the corresponding number \emph{surrounded by spaces}. For example, \matl{[1H2J2j;YNG42A]} corresponds to \matlab+[1 2 2 j 2j; inf NaN -j 42 5]+.
+These letters need not have separators between them. Specifically, each letter is interpreted within a numeric array as the corresponding number \emph{surrounded by spaces}. For example, \matl{[1H2J2j;YNG42A]} corresponds to \matlab+[1 2 2 j 2j; inf NaN -j 42 5]+.
 
 \begin{table}
 \centering
@@ -354,7 +354,7 @@ Similar restrictions apply to \emph{evaluated input}, that is, array literals en
 
 Table \ref{tab: characters in arrays} summarizes all characters that have \emph{special meaning} within \emph{number literals, array literals or evaluated input}. Note that in other uses (for example as normal code) they have a different, possibly unrelated meaning.
 
-Numerical array literals are full (as opposed to sparse). Although 2D sparse numerical arrays are supported, they cannot be introduced directly as literals.
+Numeric array literals are full (as opposed to sparse). Although 2D sparse numeric arrays are supported, they cannot be introduced directly as literals.
 
 \begin{sidewaystable}
 \begin{center}
@@ -363,7 +363,7 @@ Numerical array literals are full (as opposed to sparse). Although 2D sparse num
 \begin{tabular}{|l|l|l|l|}
 \esptab
 \hline
-Character & Numerical literals & \matl{[ ]} or \matl{\{ \}} array literals & Evaluated input (\matl{i}, implicit, \matl{U}) \\ \hline\hline
+Character & Numeric literals & \matl{[ ]} or \matl{\{ \}} array literals & Evaluated input (\matl{i}, implicit, \matl{U}) \\ \hline\hline
 \matl{T} \matl{F} & --- & ``True'', ``false'' $^\dagger$ & ``True'', ``false'' $^\ddagger$\\ \hline
 \matl{Y} \matl{N} \matl{P} & --- & Infinity, not a number, pi $^\dagger$ & Infinity, not a number, pi $^\ddagger$\\ \hline
 \matl{O} \matl{l} \matl{H} \matl{I} \matl{K} \matl{A} \matl{B} \matl{C} \matl{D} \matl{E} \matl{X} \matl{a} \matl{b} \matl{c} \matl{d} \matl{J} \matl{G} & --- & Numbers $^\dagger$ & --- \\ \hline
@@ -397,7 +397,7 @@ $^\ddagger$ Separator needed
 \label{parte: array checking}
 It's important to define carefully what is permitted within arrays. For instance: should these be allowed? \matl{[sqrt(1:3)]}, \matl{[cos(1) sin(1)]}, \matl{[path]}. Allowing arbitrary MATLAB code within literals that can be evaluated brings flexibility, but it's dangerous. Consider \matl{[rmpath('C:\textbackslash path\textbackslash to\textbackslash files')]} for example: evaluating it would remove a folder from the path in MATLAB.
 
-One possibility to prevent that unwanted behaviour is to check the array contents strictly: a numerical array is \matl{[...]} with contents separated by commas/spaces and semicolons. Each content must be a number, a numerical array, or a character array (which will be interpreted as numbers); and content sizes must match to form a 2D array. That involves hard work when parsing the array. It's much easier to let MATLAB do that work (via the compiled code), which it does very well.
+One possibility to prevent that unwanted behaviour is to check the array contents strictly: a numeric array is \matl{[...]} with contents separated by commas/spaces and semicolons. Each content must be a number, a numeric array, or a character array (which will be interpreted as numbers); and content sizes must match to form a 2D array. That involves hard work when parsing the array. It's much easier to let MATLAB do that work (via the compiled code), which it does very well.
 
 In fact, this problem already exists with MATLAB's \matlab+input+ and \matlab+str2num+  functions: they \emph{evaluate} what the user types, which is a dangerous thing to do. If the user types \matlab+[cos(1) sin(2]+ as input, evaluating that is probably fine. But what if they type \matlab+addpath('c:\path\to\folder')+?
 
@@ -439,7 +439,7 @@ Strings (row character arrays) can also be defined using colon notation: for exa
 
 They are defined as in MATLAB. Each cell can contain any of the preceding literals, or other cell arrays. An example cell array literal is \matl{\{'Great-Crack', 'But seeds are not pods!', \{1,2,3,'travel','swift','petal'\}\}}.
 
-For defining numbers within cell arrays, the same letter substitutions can be used as in numerical arrays (\S\ref{parte: numerical arrays}) or logical arrays (\S\ref{parte: logical arrays}). For example, the array literal \matl{\{a:AX['hey';'ho!']TF\}} is equivalent to \matl{\{-1:5 10 ['hey';'ho!'] true false\}}
+For defining numbers within cell arrays, the same letter substitutions can be used as in numeric arrays (\S\ref{parte: numeric arrays}) or logical arrays (\S\ref{parte: logical arrays}). For example, the array literal \matl{\{a:AX['hey';'ho!']TF\}} is equivalent to \matl{\{-1:5 10 ['hey';'ho!'] true false\}}
 
 
 \section{Functions}
@@ -473,7 +473,7 @@ The full list of normal functions is given in \S\ref{parte: table of functions},
 
 In some cases there exists a variation of the MATL function that corresponds to another one with a certain argument input fixed. For example, MATL's \matl{Xu} corresponds to MATLAB's \matlab+unique(..., 'rows', ...)+ (again, with the \matlab+'stable'+ option by default).
 
-MATL functions take inputs of the same data types as their corresponding MATLAB function. For example, in MATLAB numerical arrays can be added with character arrays or with logical arrays, and the result is a numerical array. Similarly, the MATL \matl{+} function accepts these types of inputs and produces a numerical array as output. Thus \matl{T1+D} would display a result \comp{2} on screen (\matl{D} by default displays the top of the stack), and \matl{T'a'T++D} would display \comp{99} (the character code for \comp{'a'} is $97$).
+MATL functions take inputs of the same data types as their corresponding MATLAB function. For example, in MATLAB numeric arrays can be added with character arrays or with logical arrays, and the result is a numeric array. Similarly, the MATL \matl{+} function accepts these types of inputs and produces a numeric array as output. Thus \matl{T1+D} would display a result \comp{2} on screen (\matl{D} by default displays the top of the stack), and \matl{T'a'T++D} would display \comp{99} (the character code for \comp{'a'} is $97$).
 
 Some normal functions simply push fixed, predefined literals onto the stack depending on their input. These are functions \matl{X0},\ldots,\matl{Z9}. Also, clipboards initially contain certain predefined values. The former are used mainly for strings (such as \matl{'stable'} or \matl{'@mean'}), whereas the latter are used for numeric values (such as \matl{2} or \matl{[0 -1 1]}). These literals are used often, and calling the corresponding function requires less characters than actually typing the literal.
 % *!* todo este párrafo anterior
@@ -993,7 +993,7 @@ The table is under development. Functions may be added, removed, or changed.
 
 \matl{e} and \matl{j}, when used as a functions, may need a separator to isolate them from a preceding number.
 
-Similarly \matl{:}, when used as a function, may need a separator to prevent it from being interpreted as part of a colon numerical vector.
+Similarly \matl{:}, when used as a function, may need a separator to prevent it from being interpreted as part of a colon numeric vector.
 \end{pending}
 
 Most MATL functions correspond to MATLAB functions. These have been selected based on perceived most common use. They include \user{@Divakar}'s list\footnote{ \url{http://stackoverflow.com/users/3293881/divakar}}, and most functions from a list by Mathworks\footnote{ \url{http://es.mathworks.com/help/matlab/functionlist.html}}.
